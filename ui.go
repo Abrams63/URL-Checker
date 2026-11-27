@@ -12,10 +12,10 @@ func printResultsTable(results []CheckResult) {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
 	t.AppendHeader(table.Row{"URL", "Status", "Duration", "Error"})
-	
+
 	for _, res := range results {
 		status := fmt.Sprintf("%d", res.Status)
-		
+
 		if res.Error != nil {
 			status = "ERR"
 		} else if res.Status == 200 {
@@ -37,7 +37,7 @@ func printResultsTable(results []CheckResult) {
 			errMsg,
 		})
 	}
-	
+
 	t.SetStyle(table.StyleLight)
 	t.Render()
 }
